@@ -1,0 +1,8 @@
+---
+import type { Project } from '../data/portfolio';
+import Icon from './Icon.astro';
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+{project.repo && <a class="project-action" href={project.repo} target="_blank" rel="noopener noreferrer" aria-label={'GitHub repository for ' + project.title}><Icon name="github" size={16} /> GitHub</a>}
+{project.demo && <a class="project-action" href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={'Live demo of ' + project.title}>Live demo <Icon name="external" size={15} /></a>}

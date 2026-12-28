@@ -1,0 +1,190 @@
+---
+import { assetBase, portfolio } from "../data/portfolio";
+import Icon from "./Icon.astro";
+
+const developmentCode = `// Build for the web
+const build = () => {
+  checkTypes();
+  testAccessibility();
+  return publish();
+};
+
+build();`;
+
+const workflowRoutes = [
+  { name: "collect", path: "M116 40H168" },
+  { name: "deliver", path: "M272 40H324" },
+  { name: "log", path: "M220 70V123" },
+];
+const workflowNodes = [
+  {
+    name: "collect",
+    label: "COLLECT",
+    x: 12,
+    y: 10,
+    icon: "M46 15h12v11H46zM46 19h12m-9-5v3m6-3v3",
+  },
+  {
+    name: "process",
+    label: "PROCESS",
+    x: 168,
+    y: 10,
+    icon: "M45 16h14m-14 5h14m-14 5h14m-9-12v4m5 1v4m-6 1v4",
+  },
+  {
+    name: "deliver",
+    label: "DELIVER",
+    x: 324,
+    y: 10,
+    icon: "m45 20 14-6-5 14-3-6zm6 2 8-8",
+  },
+  {
+    name: "log",
+    label: "LOG RUN",
+    x: 168,
+    y: 123,
+    icon: "M47 13h10v14H47zM50 18h4m-4 4h4",
+  },
+];
+---
+
+<section class="hero section-wrap" id="home" aria-labelledby="hero-title">
+  <div class="hero-heading">
+    <p class="eyebrow hero-kicker">
+      {portfolio.name} · {portfolio.brand}
+    </p>
+    <h1 id="hero-title">
+      {portfolio.heroHeadline}
+      <br />
+      <span>{portfolio.heroSubheadline}</span>
+    </h1>
+    <p class="hero-intro">{portfolio.heroSummary}</p>
+  </div>
+
+  <div
+    class="hero-duo"
+    data-hero-duo
+    data-active-side="none"
+    role="group"
+    aria-label="Explore development and automation"
+  >
+    <div class="hero-panels">
+      <section
+        class="hero-panel hero-panel--development"
+        aria-labelledby="development-title"
+      >
+        <button
+          class="hero-side-trigger hero-side-trigger--left"
+          type="button"
+          data-hero-side="development"
+          aria-pressed="false"
+          aria-describedby="development-detail"
+        >
+          <span class="hero-side-index">01 / HUMAN SIDE</span>
+          <span class="hero-side-title" id="development-title">
+            Development
+          </span>
+          <span class="hero-side-subtitle">&lt;coder&gt;</span>
+          <span class="hero-side-detail" id="development-detail">
+            Accessible websites. Clean code. Useful interfaces.
+          </span>
+          <span class="hero-side-action">
+            Explore <Icon name="arrow-right" size={15} />
+          </span>
+        </button>
+      </section>
+
+      <section
+        class="hero-panel hero-panel--automation"
+        aria-labelledby="automation-title"
+      >
+        <button
+          class="hero-side-trigger hero-side-trigger--right"
+          type="button"
+          data-hero-side="automation"
+          aria-pressed="false"
+          aria-describedby="automation-detail"
+        >
+          <span class="hero-side-index">02 / ROBOT SIDE</span>
+          <span class="hero-side-title" id="automation-title">
+            Automation
+          </span>
+          <span class="hero-side-subtitle">workflow builder</span>
+          <span class="hero-side-detail" id="automation-detail">
+            Connected tools. Clear workflows. Less repetition.
+          </span>
+          <span class="hero-side-action">
+            Explore <Icon name="arrow-right" size={15} />
+          </span>
+        </button>
+      </section>
+    </div>
+
+    <div class="hero-art-backdrop" aria-hidden="true"></div>
+    <div class="hero-art-layer" aria-hidden="true">
+      <img
+        class="hero-character hero-character--human"
+        src={`${assetBase}images/hero-human-original.svg`}
+        alt=""
+        width="1500"
+        height="1500"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <img
+        class="hero-character hero-character--robot"
+        src={`${assetBase}images/hero-robot-original.svg`}
+        alt=""
+        width="1500"
+        height="1500"
+        loading="eager"
+        decoding="async"
+        fetchpriority="low"
+      />
+    </div>
+    <div class="ghost-code" aria-hidden="true">
+      <div class="ghost-code-title">build.js</div>
+      <pre><code data-typewriter>{developmentCode}</code></pre>
+    </div>
+    <div class="ghost-workflow" aria-hidden="true">
+      <svg viewBox="0 0 440 192" fill="none" role="presentation">
+        {workflowRoutes.map(({ path }) => (
+          <path class="workflow-line" d={path} />
+        ))}
+        {workflowNodes.map(({ name, label, x, y, icon }) => (
+          <g
+            class={`workflow-node workflow-node--${name}`}
+            transform={`translate(${x} ${y})`}
+          >
+            <rect class="workflow-node-frame" width="104" height="60" rx="10" />
+            <path class="workflow-icon" d={icon} />
+            <text class="workflow-label" x="52" y="45" text-anchor="middle">
+              {label}
+            </text>
+          </g>
+        ))}
+        {[
+          [116, 40],
+          [168, 40],
+          [272, 40],
+          [324, 40],
+          [220, 70],
+          [220, 123],
+        ].map(([x, y]) => (
+          <circle class="workflow-port" cx={x} cy={y} r="3" />
+        ))}
+        {workflowRoutes.map(({ name, path }) => (
+          <circle
+            class={`workflow-packet workflow-packet--${name}`}
+            r="4"
+            style={`--route: path('${path}')`}
+          />
+        ))}
+      </svg>
+    </div>
+  </div>
+  <p class="hero-hint">
+    <Icon name="arrows" size={15} /> Hover, focus or tap a side to explore
+  </p>
+</section>

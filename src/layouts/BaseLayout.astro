@@ -1,0 +1,80 @@
+---
+import { assetBase, portfolio } from '../data/portfolio';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+const {
+  preloadHero = false,
+  title = `${portfolio.name} (${portfolio.brand}) — Portfolio`,
+  description = 'A selected collection of web development and workflow automation work.'
+} = Astro.props;
+const canonicalURL = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).href
+  : undefined;
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="en_PH" />
+    <meta property="og:site_name" content={`${portfolio.brand} — ${portfolio.name}`} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {Astro.site && <link rel="sitemap" type="application/xml" href={assetBase + 'sitemap-index.xml'} />}
+    {canonicalURL && <link rel="canonical" href={canonicalURL} />}
+    {canonicalURL && <meta property="og:url" content={canonicalURL} />}
+    {preloadHero && <link rel="preload" as="image" href={`${assetBase}images/hero-human-original.svg`} fetchpriority="high" />}
+    <link rel="icon" type="image/svg+xml" href={`${assetBase}favicon.svg`} />
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('portfolio-theme');
+          const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = saved === 'dark' || saved === 'light'
+            ? saved : (systemDark ? 'dark' : 'light');
+        } catch {
+          document.documentElement.dataset.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <noscript>
+      <style is:inline>
+        .theme-toggle, .menu-toggle, .queue-controls, .project-card-select, .project-page-info button { display: none; }
+        .desktop-nav { display: flex; margin: 0; gap: 12px; flex-wrap: wrap; }
+        .site-header { gap: 12px; }
+        .header-actions { display: none; }
+        .hero-side-trigger { cursor: default; }
+      </style>
+    </noscript>
+    <Header />
+    <slot />
+    <footer class="site-footer section-wrap">
+      <a class="brand" href={assetBase} aria-label={portfolio.brand + ' home'}>
+        <img src={assetBase + 'brand.svg'} alt="" width="42" height="42" />
+      </a>
+      <p>{portfolio.title}</p>
+      <div class="footer-right">
+        <nav aria-label="Footer navigation">
+          <a href={assetBase + '#projects'}>Projects</a>
+          <a href={assetBase + '#about'}>About</a>
+          <a href={assetBase + '#contact'}>Contact</a>
+        </nav>
+        <span>© <span data-year>{new Date().getFullYear()}</span> {portfolio.name}</span>
+      </div>
+    </footer>
+    <script src="../scripts/portfolio.js"></script>
+  </body>
+</html>
